@@ -9,10 +9,10 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 const LOCAL_CODEX_PATHS = new Set(['/__local_codex', '/gonggamtoon/__local_codex']);
-const LOCAL_CODEX_DEFAULT_MODEL = 'gpt-5.5';
-const LOCAL_CODEX_DEFAULT_REASONING_EFFORT = 'xhigh';
-const LOCAL_CODEX_MODELS = new Set(['gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.3-codex-spark']);
-const LOCAL_CODEX_REASONING_EFFORTS = new Set(['low', 'medium', 'high', 'xhigh']);
+const LOCAL_CODEX_DEFAULT_MODEL = 'gpt-5.6';
+const LOCAL_CODEX_DEFAULT_REASONING_EFFORT = 'max';
+const LOCAL_CODEX_MODELS = new Set(['gpt-5.6', 'gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.3-codex-spark']);
+const LOCAL_CODEX_REASONING_EFFORTS = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 const LOCAL_CODEX_TIMEOUT_MS = 300_000;
 const MAX_LOCAL_CODEX_BODY_BYTES = 1_500_000;
 

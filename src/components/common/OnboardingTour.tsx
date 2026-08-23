@@ -5,7 +5,7 @@ const TOUR_STEPS = [
   {
     target: 'section-api',
     title: 'AI 설정',
-    desc: '기본은 이 PC의 Codex 로컬 실행입니다. 필요하면 Gemini, OpenAI, Claude API로 바꿀 수 있어요.',
+    desc: '기본은 Builders Lounge 빌드 포인트입니다. 로컬에서는 Codex GPT-5.6과 추론 강도도 직접 선택할 수 있어요.',
   },
   {
     target: 'section-style',

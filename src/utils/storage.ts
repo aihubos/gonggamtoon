@@ -39,7 +39,7 @@ export function setApiKey(provider: ProviderType, key: string): void {
 }
 
 export function clearAllApiKeys(): void {
-  (['codex', 'gemini', 'openai', 'claude'] as ProviderType[]).forEach((p) => {
+  (['lounge', 'codex'] as ProviderType[]).forEach((p) => {
     sessionStorage.removeItem(`${KEY_PREFIX}${p}`);
   });
 }

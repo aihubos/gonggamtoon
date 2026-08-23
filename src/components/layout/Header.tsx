@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { RotateCcw, X, Sun, Moon, Monitor } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
+import { useLoungeAccount } from '../../hooks/useLoungeAccount';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -20,6 +21,7 @@ export default function Header() {
   const generatedStories = useAppStore((s) => s.generatedStories);
   const [showConfirm, setShowConfirm] = useState(false);
   const [mode, setMode] = useState<ThemeMode>(getSavedMode);
+  const lounge = useLoungeAccount();
 
   const applyTheme = useCallback((m: ThemeMode) => {
     const isDark = m === 'dark' || (m === 'system' && getSystemDark());
@@ -75,6 +77,9 @@ export default function Header() {
         </h1>
 
         <div className="flex items-center gap-2">
+          <span className="hidden min-h-9 items-center rounded-xl border border-blue-100 bg-blue-50 px-3 text-xs font-bold text-primary sm:inline-flex">
+            {lounge.authenticated ? `${Number(lounge.user?.balance || 0).toLocaleString('ko-KR')} 빌드` : '빌드 로그인 전'}
+          </span>
           <button
             type="button"
             onClick={cycleMode}

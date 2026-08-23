@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import type { ChatMessage, CodexReasoningEffort, GeneratedStory, ProviderType, Style, ThemeMeta } from '../types';
 import { defaultCodexReasoningEffort, defaultModels, providerModels } from '../data/models';
 import { DEFAULT_PANELS } from '../data/panelLayouts';
-import { getApiKey, setApiKey as saveApiKey } from '../utils/storage';
 
 const MAX_MESSAGES = 50;
 
@@ -163,12 +162,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   editedOutfits: {},
   hasEverCopied: false,
 
-  activeProvider: 'codex',
+  activeProvider: 'lounge',
   apiKeys: {
-    codex: getApiKey('codex'),
-    gemini: getApiKey('gemini'),
-    openai: getApiKey('openai'),
-    claude: getApiKey('claude'),
+    lounge: '',
+    codex: '',
   },
   selectedModels: { ...defaultModels },
   codexReasoningEffort: defaultCodexReasoningEffort,
@@ -342,7 +339,6 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setActiveProvider: (provider) => set({ activeProvider: provider }),
   setApiKey: (provider, key) => {
-    saveApiKey(provider, key);
     set((state) => ({ apiKeys: { ...state.apiKeys, [provider]: key } }));
   },
   setSelectedModel: (provider, model) => {
@@ -411,11 +407,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     const s = get();
     const hasStyle = !!(s.selectedStyle || s.customStyleInput.trim());
     const hasTheme = s.selectedThemes.length > 0 || !!(s.selectedTheme || s.customThemeInput.trim());
-    const canUseProvider = s.activeProvider === 'codex' || !!s.apiKeys[s.activeProvider];
+    const canUseProvider = s.activeProvider === 'lounge' || s.activeProvider === 'codex';
     return hasStyle && hasTheme && canUseProvider;
   },
   hasActiveApiKey: () => {
     const s = get();
-    return s.activeProvider === 'codex' || !!s.apiKeys[s.activeProvider];
+    return s.activeProvider === 'lounge' || s.activeProvider === 'codex';
   },
 }));

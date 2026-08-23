@@ -185,6 +185,9 @@ export default function GenerateButtons() {
           if (
             lastError.message.includes('API')
             || lastError.message.includes('Codex')
+            || lastError.message.includes('Google 로그인')
+            || lastError.message.includes('빌드')
+            || lastError.message.includes('관리자')
             || lastError.message.includes('401')
             || lastError.message.includes('403')
           ) {

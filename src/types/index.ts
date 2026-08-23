@@ -47,8 +47,8 @@ export interface PanelLayout {
   rows: number;
 }
 
-export type ProviderType = 'codex' | 'gemini' | 'openai' | 'claude';
-export type CodexReasoningEffort = 'low' | 'medium' | 'high' | 'xhigh';
+export type ProviderType = 'lounge' | 'codex';
+export type CodexReasoningEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 
 export interface Model {
   id: string;
