@@ -80,7 +80,12 @@ async function apiRequest(path: string, options: RequestInit = {}) {
   const headers = new Headers(options.headers || {});
   if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   if (credential) headers.set('Authorization', `Bearer ${credential}`);
-  const response = await fetch(API_BASE + path, { cache: 'no-store', ...options, headers });
+  let response: Response;
+  try {
+    response = await fetch(API_BASE + path, { cache: 'no-store', ...options, headers });
+  } catch {
+    throw Object.assign(new Error('서버에 연결하지 못했습니다. 관리자가 OpenRouter 주소와 키를 저장했는지 확인해 주세요.'), { code: 'network_error' });
+  }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 401) logoutLounge(false);
