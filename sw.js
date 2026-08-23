@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gonggamtoon-v1';
+const CACHE_NAME = 'gonggamtoon-v2-builds';
 const ASSETS = [
   '/gonggamtoon/',
   '/gonggamtoon/index.html',
