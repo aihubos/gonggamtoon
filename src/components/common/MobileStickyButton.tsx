@@ -13,7 +13,7 @@ const PROMPT_COLORS = [
 const NAV_ITEMS = [
   { id: 'section-style', icon: Palette, label: '스타일' },
   { id: 'section-theme', icon: Heart, label: '주제' },
-  { id: 'section-generate', icon: Hash, label: '컷수' },
+  { id: 'section-generate', icon: Hash, label: '생성' },
 ];
 
 export default function MobileStickyButton() {

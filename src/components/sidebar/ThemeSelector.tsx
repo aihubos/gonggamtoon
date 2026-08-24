@@ -15,7 +15,7 @@ export default function ThemeSelector() {
   const setCustomThemeInput = useAppStore((s) => s.setCustomThemeInput);
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
 
   const filtered = themeMetaList.filter((t) => {
     const matchesSearch = !search.trim() ||
@@ -34,12 +34,12 @@ export default function ThemeSelector() {
 
   const handleSelect = (theme: typeof themeMetaList[0]) => {
     setTheme(theme);
-    setCollapsed(true);
+    setCollapsed(false);
   };
 
   const handleSelectAll = () => {
     addThemes(themeMetaList);
-    setCollapsed(true);
+    setCollapsed(false);
   };
 
   const getSelectedCount = (key: string) => selectedThemes.filter((t) => t.key === key).length;
@@ -53,7 +53,7 @@ export default function ThemeSelector() {
       >
         <span className="flex items-center gap-2.5">
           <span className="bg-accent text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow-[0_2px_6px_rgba(88,86,214,0.3)]">
-            3
+            2
           </span>
           <span className="text-lg font-bold text-text flex items-center gap-1.5">
             <Heart className="w-4.5 h-4.5 text-accent" />
@@ -71,7 +71,7 @@ export default function ThemeSelector() {
       {!collapsed && (
         <div className="mt-3">
           {/* Popular picks */}
-          <div className="flex gap-2 mb-3 overflow-x-auto pb-1">
+          <div className="flex flex-wrap gap-2 mb-3 pb-1">
             {POPULAR_THEMES.map((key) => {
               const theme = themeMetaList.find((t) => t.key === key);
               if (!theme) return null;
@@ -228,10 +228,10 @@ export default function ThemeSelector() {
               value={customThemeInput}
               onChange={(e) => setCustomThemeInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && customThemeInput.trim()) setCollapsed(true);
+                if (e.key === 'Enter' && customThemeInput.trim()) setCollapsed(false);
               }}
               onBlur={() => {
-                if (customThemeInput.trim()) setCollapsed(true);
+                if (customThemeInput.trim()) setCollapsed(false);
               }}
               placeholder="직접 입력 (예: 시험 기간 스트레스)"
               className="w-full px-4 py-2 text-sm border border-border rounded-xl bg-white shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] focus:outline-none focus:border-accent dark:bg-card"

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Search, Check, Flame, ChevronDown, ChevronUp, Palette } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { styleData, STYLE_CATEGORIES } from '../../data/styles';
-import { scrollToSection } from '../../hooks/useAutoScroll';
 
 const POPULAR_STYLES = ['오리지널 캐릭터', '짱구', '포켓몬', '지브리', '원피스', '귀멸의 칼날'];
 const ORIGINAL_STYLE_KEY = '오리지널 캐릭터';
@@ -18,7 +17,7 @@ export default function StyleSelector() {
   } = useAppStore();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
   const isOriginalSelected = selectedStyle?.name === ORIGINAL_STYLE_KEY;
   const collapsedLabel = useMemo(() => {
     if (selectedStyle?.name === ORIGINAL_STYLE_KEY) {
@@ -45,8 +44,7 @@ export default function StyleSelector() {
 
   const handleSelect = (style: typeof styleData[0]) => {
     setStyle(style);
-    setCollapsed(style.name !== ORIGINAL_STYLE_KEY);
-    scrollToSection('section-theme');
+    setCollapsed(false);
   };
 
   return (
@@ -58,7 +56,7 @@ export default function StyleSelector() {
       >
         <span className="flex items-center gap-2.5">
           <span className="bg-primary text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow-[0_2px_6px_rgba(0,122,255,0.3)]">
-            2
+            1
           </span>
           <span className="text-lg font-bold text-text flex items-center gap-1.5">
             <Palette className="w-4.5 h-4.5 text-primary" />
@@ -76,7 +74,7 @@ export default function StyleSelector() {
       {!collapsed && (
         <div className="mt-3">
           {/* Popular picks */}
-          <div className="flex gap-2 mb-3 overflow-x-auto pb-1">
+          <div className="flex flex-wrap gap-2 mb-3 pb-1">
             {POPULAR_STYLES.map((name) => {
               const style = styleData.find((s) => s.name === name);
               if (!style) return null;
@@ -186,10 +184,10 @@ export default function StyleSelector() {
                 value={originalStylePrompt}
                 onChange={(e) => setOriginalStylePrompt(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && originalStylePrompt.trim()) setCollapsed(true);
+                  if (e.key === 'Enter' && originalStylePrompt.trim()) setCollapsed(false);
                 }}
                 onBlur={() => {
-                  if (originalStylePrompt.trim()) setCollapsed(true);
+                  if (originalStylePrompt.trim()) setCollapsed(false);
                 }}
                 placeholder="예: 열혈 모험 판타지 st (st=분위기만 유사, 캐릭터는 오리지널)"
                 className="w-full px-4 py-2 text-sm border border-primary/40 rounded-xl bg-white shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] focus:outline-none focus:border-primary dark:bg-card"
@@ -205,10 +203,10 @@ export default function StyleSelector() {
               value={customStyleInput}
               onChange={(e) => setCustomStyleInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && customStyleInput.trim()) setCollapsed(true);
+                if (e.key === 'Enter' && customStyleInput.trim()) setCollapsed(false);
               }}
               onBlur={() => {
-                if (customStyleInput.trim()) setCollapsed(true);
+                if (customStyleInput.trim()) setCollapsed(false);
               }}
               placeholder="예: 미야자키 하야오 풍"
               className="w-full px-4 py-2 text-sm border border-border rounded-xl bg-white shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] focus:outline-none focus:border-primary dark:bg-card"

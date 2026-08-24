@@ -267,6 +267,7 @@ export default function GenerateButtons() {
           </>
         ) : (
           <>
+            {editorMode === 'simple' && <span className="bg-white/20 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold">3</span>}
             <Sparkles className="w-5 h-5" />
             {editorMode === 'simple' ? '웹툰 이미지 생성' : '스토리 생성'}
           </>

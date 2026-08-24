@@ -27,14 +27,14 @@ export default function MainContent() {
   const isSimple = editorMode !== 'advanced';
 
   return (
-    <div className="max-w-[1400px] mx-auto w-full px-4 py-3">
+    <div className="max-w-[1400px] mx-auto w-full px-4 py-3 overflow-x-hidden">
       {!isSimple && <div className="mb-3"><ProgressStepper /></div>}
       {!isSimple && <SettingsSummaryBar />}
       {isSimple && <p className="mb-4 text-sm text-muted">만화 스타일과 공감 주제만 고르면 웹툰이 바로 만들어집니다. 컷 수, 언어, 프롬프트는 상세 설정에서 바꿀 수 있습니다.</p>}
 
       <div className="flex gap-4 max-lg:flex-col">
         {/* Left: Settings */}
-        <aside className="w-[380px] min-w-[380px] max-lg:w-full max-lg:min-w-0 space-y-3 shrink-0">
+        <aside className="w-full max-w-[420px] min-w-0 max-lg:max-w-none space-y-3 shrink-0">
           {!isSimple && <section id="section-api"><ApiSettings /></section>}
 
           {!isSimple && <section id="section-serial"><SerialModeSelector /></section>}
