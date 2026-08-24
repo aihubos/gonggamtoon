@@ -25,6 +25,7 @@ export default function GenerateButtons() {
   const isGeneratingStories = useAppStore((s) => s.isGeneratingStories);
   const regenerateRequested = useAppStore((s) => s.regenerateRequested);
   const activeProvider = useAppStore((s) => s.activeProvider);
+  const editorMode = useAppStore((s) => s.editorMode);
   const apiKeys = useAppStore((s) => s.apiKeys);
   const selectedModels = useAppStore((s) => s.selectedModels);
   const codexReasoningEffort = useAppStore((s) => s.codexReasoningEffort);
@@ -167,6 +168,9 @@ export default function GenerateButtons() {
           }
 
           setGeneratedStories(stories);
+          if (editorMode !== 'advanced') {
+            setSelectedStory(stories[0] ?? null);
+          }
 
           setGenerationPhase('프롬프트 생성 중...');
           const prompts = buildAllPrompts(stories);
@@ -214,7 +218,7 @@ export default function GenerateButtons() {
       setGenerationPhase('');
       isGeneratingRef.current = false;
     }
-  }, [ready, selectedStyle, customStyleInput, originalStylePrompt, selectedTheme, selectedThemes, customThemeInput, effectivePanels, dialogLanguage, customLanguageInput, contentMode, activeProvider, apiKeys, selectedModels, codexReasoningEffort, setGeneratedStories, setGeneratedPrompts, setSelectedStory, setGeneratingStories, setGenerationPhase, buildAllPrompts, selectedKickType, selectedNarrationStyle, protagonistName, referenceText, serialMode, serialEpisodeCount, previousEpisodeSummary]);
+  }, [ready, selectedStyle, customStyleInput, originalStylePrompt, selectedTheme, selectedThemes, customThemeInput, effectivePanels, dialogLanguage, customLanguageInput, contentMode, editorMode, activeProvider, apiKeys, selectedModels, codexReasoningEffort, setGeneratedStories, setGeneratedPrompts, setSelectedStory, setGeneratingStories, setGenerationPhase, buildAllPrompts, selectedKickType, selectedNarrationStyle, protagonistName, referenceText, serialMode, serialEpisodeCount, previousEpisodeSummary]);
 
   const handleCancel = useCallback(() => {
     abortCurrentRequest();
@@ -259,12 +263,12 @@ export default function GenerateButtons() {
         {isGeneratingStories ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            스토리 생성 중...
+            {editorMode === 'simple' ? '웹툰 생성 중...' : '스토리 생성 중...'}
           </>
         ) : (
           <>
             <Sparkles className="w-5 h-5" />
-            스토리 생성
+            {editorMode === 'simple' ? '웹툰 이미지 생성' : '스토리 생성'}
           </>
         )}
       </button>

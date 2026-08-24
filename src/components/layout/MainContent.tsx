@@ -22,26 +22,22 @@ export default function MainContent() {
   const isGeneratingStories = useAppStore((s) => s.isGeneratingStories);
   const generatedStories = useAppStore((s) => s.generatedStories);
   const generatedPrompts = useAppStore((s) => s.generatedPrompts);
+  const editorMode = useAppStore((s) => s.editorMode);
   const hasRightContent = isGeneratingStories || generatedStories.length > 0 || generatedPrompts.length > 0;
+  const isSimple = editorMode !== 'advanced';
 
   return (
     <div className="max-w-[1400px] mx-auto w-full px-4 py-3">
-      <div className="mb-3">
-        <ProgressStepper />
-      </div>
-
-      <SettingsSummaryBar />
+      {!isSimple && <div className="mb-3"><ProgressStepper /></div>}
+      {!isSimple && <SettingsSummaryBar />}
+      {isSimple && <p className="mb-4 text-sm text-muted">만화 스타일과 공감 주제만 고르면 웹툰이 바로 만들어집니다. 컷 수, 언어, 프롬프트는 상세 설정에서 바꿀 수 있습니다.</p>}
 
       <div className="flex gap-4 max-lg:flex-col">
         {/* Left: Settings */}
         <aside className="w-[380px] min-w-[380px] max-lg:w-full max-lg:min-w-0 space-y-3 shrink-0">
-          <section id="section-api">
-            <ApiSettings />
-          </section>
+          {!isSimple && <section id="section-api"><ApiSettings /></section>}
 
-          <section id="section-serial">
-            <SerialModeSelector />
-          </section>
+          {!isSimple && <section id="section-serial"><SerialModeSelector /></section>}
 
           <section id="section-style">
             <StyleSelector />
@@ -51,25 +47,17 @@ export default function MainContent() {
             <ThemeSelector />
           </section>
 
-          <section id="section-language">
-            <LanguageSelector />
-          </section>
+          {!isSimple && <section id="section-language"><LanguageSelector /></section>}
 
-          <section id="section-panels">
-            <PanelSelector />
-          </section>
+          {!isSimple && <section id="section-panels"><PanelSelector /></section>}
 
-          <section id="section-mode">
-            <ModeSelector />
-          </section>
+          {!isSimple && <section id="section-mode"><ModeSelector /></section>}
 
           <section id="section-generate">
             <GenerateButtons />
           </section>
 
-          <section>
-            <AdvancedOptions />
-          </section>
+          {!isSimple && <section><AdvancedOptions /></section>}
         </aside>
 
         {/* Right: Stories + Prompts */}
@@ -80,9 +68,7 @@ export default function MainContent() {
                 <StorySelector />
               </section>
 
-              <section id="section-prompts">
-                <PromptCards />
-              </section>
+              {!isSimple && <section id="section-prompts"><PromptCards /></section>}
             </Suspense>
           ) : (
             <EmptyState />

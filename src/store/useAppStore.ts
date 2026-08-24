@@ -7,6 +7,7 @@ const MAX_MESSAGES = 50;
 
 export type DialogLanguage = 'ko' | 'en' | 'ja' | 'zh' | 'custom';
 export type ContentMode = 'kids' | '15' | '19' | '49';
+export type EditorMode = 'simple' | 'advanced';
 
 interface AppState {
   // 선택 상태
@@ -21,6 +22,7 @@ interface AppState {
   dialogLanguage: DialogLanguage;
   customLanguageInput: string;
   contentMode: ContentMode;
+  editorMode: EditorMode;
 
   // 고급 옵션 (#23, #24, #25, #27, #29, #30)
   selectedKickType: string;
@@ -73,6 +75,7 @@ interface AppState {
   setDialogLanguage: (lang: DialogLanguage) => void;
   setCustomLanguageInput: (text: string) => void;
   setContentMode: (mode: ContentMode) => void;
+  setEditorMode: (mode: EditorMode) => void;
 
   // 액션 - 고급 옵션
   setSelectedKickType: (type: string) => void;
@@ -140,6 +143,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   dialogLanguage: 'ko',
   customLanguageInput: '',
   contentMode: '15',
+  editorMode: 'simple',
 
   // 고급 옵션
   selectedKickType: 'auto',
@@ -270,6 +274,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   setDialogLanguage: (lang) => set({ dialogLanguage: lang, customLanguageInput: '', generatedStories: [], generatedPrompts: [], selectedStory: null }),
   setCustomLanguageInput: (text) => set({ customLanguageInput: text, dialogLanguage: 'custom', generatedStories: [], generatedPrompts: [], selectedStory: null }),
   setContentMode: (mode) => set({ contentMode: mode, generatedStories: [], generatedPrompts: [], selectedStory: null }),
+  setEditorMode: (mode) => set({ editorMode: mode }),
 
   // 고급 옵션 액션
   setSelectedKickType: (type) => set({ selectedKickType: type }),
@@ -371,6 +376,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     dialogLanguage: 'ko',
     customLanguageInput: '',
     contentMode: '15',
+  editorMode: 'simple',
     selectedKickType: 'auto',
     selectedNarrationStyle: 'auto',
     protagonistName: '',

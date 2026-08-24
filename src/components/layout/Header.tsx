@@ -22,6 +22,8 @@ export default function Header() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [mode, setMode] = useState<ThemeMode>(getSavedMode);
   const lounge = useLoungeAccount();
+  const editorMode = useAppStore((s) => s.editorMode);
+  const setEditorMode = useAppStore((s) => s.setEditorMode);
 
   const applyTheme = useCallback((m: ThemeMode) => {
     const isDark = m === 'dark' || (m === 'system' && getSystemDark());
@@ -77,6 +79,10 @@ export default function Header() {
         </h1>
 
         <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-xl border border-border bg-surface p-1">
+            <button type="button" onClick={() => setEditorMode('simple')} className={`px-3 py-1.5 rounded-lg text-xs font-bold ${editorMode === 'simple' ? 'bg-white text-primary shadow-sm' : 'text-muted'}`}>간단</button>
+            <button type="button" onClick={() => setEditorMode('advanced')} className={`px-3 py-1.5 rounded-lg text-xs font-bold ${editorMode === 'advanced' ? 'bg-white text-primary shadow-sm' : 'text-muted'}`}>상세 설정</button>
+          </div>
           <span className="hidden min-h-9 items-center rounded-xl border border-blue-100 bg-blue-50 px-3 text-xs font-bold text-primary sm:inline-flex">
             {lounge.authenticated ? `${Number(lounge.user?.balance || 0).toLocaleString('ko-KR')} 빌드` : '빌드 로그인 전'}
           </span>
