@@ -3,7 +3,7 @@ import type { CodexReasoningEffort } from '../types';
 import { generateTextWithCodex } from './codex';
 import { generateWithLounge } from './lounge';
 
-const REQUEST_TIMEOUT_MS = 60_000;
+const REQUEST_TIMEOUT_MS = 180_000;
 const LOCAL_CODEX_TIMEOUT_MS = 300_000;
 
 let currentController: AbortController | null = null;

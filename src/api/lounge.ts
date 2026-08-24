@@ -83,8 +83,10 @@ async function apiRequest(path: string, options: RequestInit = {}) {
   let response: Response;
   try {
     response = await fetch(API_BASE + path, { cache: 'no-store', ...options, headers });
-  } catch {
-    throw Object.assign(new Error('생성 서버와 연결이 끊어졌습니다. 잠시 후 다시 시도하거나, 관리자 설정에서 연결 방식을 OpenRouter로 저장해 주세요.'), { code: 'network_error' });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    if (error instanceof Error && error.name === 'AbortError') throw error;
+    throw Object.assign(new Error('생성 서버와 연결이 끊어졌습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.'), { code: 'network_error' });
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
